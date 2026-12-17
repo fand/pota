@@ -11,6 +11,7 @@ macOS and Linux.
 ## Install
 
 ```sh
+brew tap fand/tap && brew trust fand/tap   # Homebrew asks to trust third-party taps
 brew install fand/tap/pota
 # or
 curl -fsSL https://raw.githubusercontent.com/fand/pota/main/install.sh | sh
