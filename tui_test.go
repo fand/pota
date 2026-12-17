@@ -208,6 +208,13 @@ func TestSnapshotOverlaysWants(t *testing.T) {
 		t.Error("connected while the daemon status is fresh")
 	}
 
+	// a master connected after the daemon wrote status
+	ta.f.alive["server2"] = true
+	if got = ta.snapshot(cfg); !got[1].Connected {
+		t.Errorf("live master shown as %+v", got[1])
+	}
+	ta.f.alive["server2"] = false
+
 	// the master died after the daemon wrote status
 	ta.f.alive["server1"] = false
 	got = ta.snapshot(cfg)

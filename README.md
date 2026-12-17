@@ -1,5 +1,7 @@
 # pota
 
+![pota](docs/columns.png)
+
 SSH port forwarding with a TUI. Turn ports on per host, and a small daemon
 reopens them when the connection drops (e.g. after a network switch).
 
@@ -42,7 +44,7 @@ pota down server1     # disconnect
 pota status
 ```
 
-TUI keys: `space` toggle, `←→` host, `v` tab / column / tree view,
+TUI keys: `space` toggle, `←→` host, `v` column / tree / tab view,
 `d` disconnect, `q` quit.
 
 State and the daemon log live in `~/.local/state/pota/`.

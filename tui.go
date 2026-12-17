@@ -275,7 +275,7 @@ func (a *app) runTUI(cfg *Config) error {
 	}
 
 	applyTheme(cfg.Theme)
-	m := model{a: &quiet, cfg: cfg, view: viewTabs}
+	m := model{a: &quiet, cfg: cfg, view: viewColumns}
 	m.rows = buildRows(cfg, nil)
 	// start on the first connected host
 	for i, h := range cfg.Hosts {

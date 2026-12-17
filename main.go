@@ -393,8 +393,9 @@ func (a *app) snapshot(cfg *Config) []HostStatus {
 		for _, p := range d.Ports {
 			state[p.Port] = p.State
 		}
-		// The daemon writes status every 5s; a master can die in between.
-		connected := d.Connected && a.alive(h.Name)
+		// The daemon writes status every 5s; a master can die or connect in
+		// between, so ask the master itself.
+		connected := a.alive(h.Name)
 		hs := HostStatus{Name: h.Name, Connected: connected, Ports: []PortStatus{}}
 		want, _ := ReadWant(a.paths, h.Name)
 		for _, p := range want {
