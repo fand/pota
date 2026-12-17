@@ -16,3 +16,17 @@ checksum:
 
 changelog:
   use: github
+
+brews:
+  - repository:
+      owner: fand
+      name: homebrew-tap
+      # a token that can push to the tap; GITHUB_TOKEN cannot
+      token: '{{ index .Env "HOMEBREW_TAP_TOKEN" }}'
+    directory: Formula
+    homepage: https://github.com/fand/pota
+    description: SSH port forwarding with a TUI
+    license: MIT
+    test: system "#{bin}/pota", "help"
+    # without the token, build the release but leave the tap alone
+    skip_upload: '{{ if index .Env "HOMEBREW_TAP_TOKEN" }}false{{ else }}true{{ end }}'

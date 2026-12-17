@@ -11,6 +11,8 @@ macOS and Linux.
 ## Install
 
 ```sh
+brew install fand/tap/pota
+# or
 curl -fsSL https://raw.githubusercontent.com/fand/pota/main/install.sh | sh
 ```
 
